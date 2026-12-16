@@ -9,7 +9,12 @@ on:
 
 jobs:
     test:
-        runs-on: ubuntu-latest
+        strategy:
+          matrix:
+            os: [ubuntu-latest]
+            node: [24]
+
+        runs-on: ${{matrix.os}}
         steps:
             - name: checkout
               uses: actions/checkout@v4
@@ -17,10 +22,27 @@ jobs:
             - name: get Node
               uses: actions/setup-node@v4
               with:
-                  node-version: 24
+                  node-version: ${{matrix.node}}
 
             - name: installing dependenies
               run: npm ci
             
             - name: running tests
               run: npm test
+
+            - name: "Display verion"
+              run: |
+                echo "Tigger ref: $GITHUB_REF"
+                echo "Version: $GITHUB_REF_NAME"
+
+    build:
+        needs: test
+        runs-on: ubuntu-latest
+        steps:
+          - run: echo "Building application"
+
+    deploy:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+          - run: echo "Deploying!!"
