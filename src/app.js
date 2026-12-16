@@ -16,4 +16,11 @@ app.get("/health", (req, res) => {
     });
 });
 
+app.post("/product", (req, res) => {
+    const data = req.body;
+    res.status(201).json({message:"Product created",product:data});
+});
+
+// app.listen(4000, "localhost")
+
 module.exports = app;

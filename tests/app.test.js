@@ -24,4 +24,17 @@ describe("Node.js API Tests", () => {
 
     });
 
+    test("Post /product",async()=>{
+        const res = await request(app).post("/product")
+        .send({
+            "name": "Laptop",
+            "price": 50000,
+            "category": "Electronics"
+        })
+
+        expect(res.statusCode).toBe(201);
+        expect(res.body.product.name).toBe("Laptop")
+        expect(res.body.product.price).toBe(50000)
+    })
+
 });
