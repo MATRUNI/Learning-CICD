@@ -16,6 +16,9 @@ jobs:
             node: [24]
 
         runs-on: ${{matrix.os}}
+
+        outputs:
+          uname: ${{steps.uname.outputs.uname}} 
         steps:
             - name: checkout
               uses: actions/checkout@v4
@@ -35,12 +38,17 @@ jobs:
               run: |
                 echo "Tigger ref: $GITHUB_REF"
                 echo "Version: $GITHUB_REF_NAME"
+            
+            - name: "Setting output"
+              id: uname
+              run: echo "uname=oi12h4984b" >> $GITHUB_OUTPUT
 
     build:
         needs: test
         runs-on: ubuntu-latest
         steps:
-          - run: echo "Building application"
+          - run: echo "Building application"  
+          - run: echo "the output data ${{needs.test.outputs.uname}}"
 
     deploy:
         needs: build
